@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daffi Izzuddin — Industrial Automation & AI</title>
+<meta name="description" content="Portfolio of Muhammad Daffi Izzuddin, Industrial Informatics student at Politeknik Manufaktur Bandung, building intelligent systems with Industrial IoT, AI, and automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E0D0B; --ink-2: #171512; --paper: #ECE6DC; --fg: #F0E9DF; --dim: #8F867A; --em: #FF5A1F;
+    --hair: rgba(140, 130, 118, .22); --pad: clamp(20px, 4vw, 56px);
+    --disp: "Big Shoulders Display", "Barlow Condensed", Impact, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { background: var(--ink); color: var(--fg); font: 400 16px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; } a { color: inherit; text-decoration: none; } ul { list-style: none; }
+  :focus-visible { outline: 2px solid var(--em); outline-offset: 3px; }
+  ::selection { background: var(--em); color: var(--ink); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); position: relative; }
+  .mono { font: 500 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .disp { font-family: var(--disp); font-weight: 800; text-transform: uppercase; line-height: .86; letter-spacing: -.01em; }
+  .em { color: var(--em); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 99; background: var(--em); color: var(--ink); padding: 8px 14px; }
+
+  /* Four hairline columns run the full page, like a drawing sheet. */
+  .cols { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+  .cols .wrap { height: 100%; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cols i { border-left: 1px solid var(--hair); } .cols i:last-child { border-right: 1px solid var(--hair); }
+
+  /* Corner brackets: used on the face box and buttons. */
+  .corners { --c: var(--em); --l: 12px; --t: 2px; background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 100% / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l); background-repeat: no-repeat; }
+  .ruler { height: 14px; background:
+    repeating-linear-gradient(90deg, var(--hair) 0 1px, transparent 1px 12px) 0 100% / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--dim) 0 1px, transparent 1px 60px) 0 100% / 100% 14px no-repeat; }
+
+  /* Nav */
+  header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s; }
+  header.solid { background: var(--ink); border-bottom: 1px solid var(--hair); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+  .links a { opacity: .6; transition: opacity .3s; } .links a:hover, .links a.active { opacity: 1; }
+  .links a.active::before { content: "■ "; }
+  .menu { display: none; background: none; border: 1px solid currentColor; color: inherit; padding: 6px 12px; cursor: pointer; }
+
+  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--em); color: var(--ink); font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; transition: background .3s, color .3s; }
+  .btn:hover { background: var(--fg); } .btn span { transition: transform .3s; } .btn:hover span { transform: translateX(6px); }
+  .link { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; background: linear-gradient(currentColor 0 0) 0 100% / 100% 1px no-repeat; padding-bottom: 4px; transition: background-size .4s, color .3s; }
+  .link:hover { color: var(--em); background-size: 0 1px; background-position: 100% 100%; }
+
+  /* Hero */
+  .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .shot { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+  .frame { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 4 / 5; }
+  /* Source photo is full-body; oversize and offset it so the frame crops to head-and-torso. */
+  .frame img { width: 190%; height: auto; max-width: none; margin: -83% 0 0 -45%; filter: grayscale(1) contrast(1.15); transition: filter .6s; }
+  .wash { position: absolute; inset: 0; background: var(--em); mix-blend-mode: multiply; transition: opacity .6s; }
+  .shot:hover img { filter: none; } .shot:hover .wash { opacity: 0; }
+  .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--ink), transparent 40%), linear-gradient(0deg, var(--ink) 4%, transparent 45%); }
+  .bbox { position: absolute; left: 38%; top: 14%; width: 25%; height: 16%; --c: #fff; }
+  .bbox b { position: absolute; left: 0; bottom: calc(100% + 6px); white-space: nowrap; background: #fff; color: var(--ink); padding: 2px 6px; font: 500 10px var(--mono); letter-spacing: .1em; }
+  .hero .wrap { width: 100%; z-index: 2; padding-bottom: 28px; }
+  .hero h1 { font-size: clamp(64px, min(15.5vw, 31svh), 280px); }
+  .hero h1 small { display: block; font: 500 12px var(--mono); letter-spacing: .14em; margin-bottom: 14px; color: var(--dim); }
+  .ln { display: block; overflow: hidden; padding-top: .06em; } .ch { display: inline-block; }
+  .hero-foot { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; margin-top: 28px; }
+  .hero-foot p { grid-column: span 2; max-width: 44ch; padding-right: 24px; font-size: clamp(15px, 1.25vw, 18px); }
+  .hero-foot div { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .hero .mono.tag { color: var(--dim); margin-bottom: clamp(16px, 4svh, 48px); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 0 0; color: var(--dim); }
+  .stats b { color: var(--fg); font-weight: 500; display: block; }
+
+  /* Sections */
+  section { position: relative; padding: clamp(72px, 10vw, 150px) 0; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .label { padding-top: 10px; } .label::before { content: "● "; color: var(--em); }
+  h2 { font-size: clamp(48px, 8vw, 132px); }
+  .paper { background: var(--paper); color: var(--ink); } .paper .mono { color: #5C554C; }
+
+  /* About */
+  .about h2 { grid-column: 2 / 5; font-size: clamp(34px, 5vw, 80px); line-height: .92; }
+  .about-body { grid-column: 2 / 4; margin-top: 48px; padding-right: 32px; } .about-body p + p { margin-top: 16px; }
+  .facts { margin-top: 48px; } .facts li { padding: 12px 0; border-top: 1px solid rgba(14, 13, 11, .2); }
+  .facts span { display: block; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); font-family: "Inter", sans-serif; margin-top: 2px; }
+
+  /* Skills: one signal path, three stages */
+  .pipe { position: relative; margin-top: 64px; }
+  .rail { position: absolute; top: 5px; left: 25%; right: 0; height: 1px; background: var(--hair); }
+  .rail i { position: absolute; top: -2px; width: 60px; height: 5px; background: linear-gradient(90deg, transparent, var(--em)); animation: run 5s linear infinite; }
+  @keyframes run { from { left: 0; } to { left: calc(100% - 60px); } }
+  .stage { padding-right: 28px; position: relative; } .stage:first-child { grid-column: 2; }
+  .stage::before { content: ""; display: block; width: 11px; height: 11px; background: var(--em); margin-bottom: 26px; position: relative; }
+  .stage h3 { font: 800 clamp(40px, 4.4vw, 68px)/.86 var(--disp); text-transform: uppercase; margin: 10px 0 14px; }
+  .stage p { color: var(--dim); font-size: 14px; min-height: 3.2em; margin-bottom: 20px; }
+  .spec li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--hair); font-size: 14px; transition: padding .3s, color .3s; }
+  .spec li:hover { padding-left: 10px; color: var(--em); } .spec .mono { color: var(--dim); font-size: 10px; }
+
+  /* Projects */
+  .head { align-items: end; margin-bottom: 56px; } .head h2 { grid-column: 2 / 5; }
+  .case { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); }
+  .case-img { position: relative; overflow: hidden; background: #E9E5DF; aspect-ratio: 4 / 3; display: block; }
+  .case-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); } .case:hover .case-img img { transform: scale(1.05); }
+  .case-img .mono { position: absolute; left: 14px; top: 14px; background: var(--ink); color: var(--fg); padding: 4px 8px; }
+  .case-body { padding: clamp(24px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+  .case.flip .case-img { order: 2; }
+  .case h3 { font-size: clamp(56px, 8vw, 128px); margin: 12px 0 6px; } .case .sub { color: var(--dim); margin-bottom: 18px; }
+  .case p { max-width: 52ch; } .case dl { margin: 24px 0; }
+  .case dl div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); font-size: 14px; }
+  .case dt { color: var(--em); padding-top: 3px; } .case .go { display: flex; flex-wrap: wrap; gap: 24px; }
+  .idx { border-top: 1px solid var(--hair); }
+  .idx a, .idx div { display: grid; grid-template-columns: repeat(4, 1fr); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); transition: background .3s, color .3s, padding .4s; }
+  .idx h3 { font-size: clamp(32px, 4vw, 60px); } .idx p { grid-column: span 2; font-size: 14px; color: var(--dim); padding-right: 24px; transition: color .3s; }
+  .idx .mono { padding-left: 14px; } .idx .mono:last-child { text-align: right; padding-right: 14px; }
+  .idx a:hover { background: var(--em); color: var(--ink); } .idx a:hover p { color: var(--ink); }
+
+  /* Achievements */
+  .tl { margin-top: 64px; grid-template-columns: repeat(5, 1fr); }
+  .tl article { padding: 22px 20px 0 0; border-top: 1px solid var(--dim); position: relative; }
+  .tl article::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; background: var(--fg); }
+  .tl .rank { font-size: clamp(64px, 8.4vw, 136px); margin: 18px 0 14px; }
+  .tl h3 { font: 500 15px/1.35 "Inter", sans-serif; margin-bottom: 8px; } .tl p { font-size: 13px; color: var(--dim); }
+  .tl .win::before { background: var(--em); } .tl .win .rank { color: var(--em); }
+
+  /* Contact */
+  .contact { background: var(--em); color: var(--ink); padding-bottom: 0; }
+  .contact h2 { font-size: clamp(56px, 12.5vw, 220px); margin: 20px 0 48px; }
+  .contact .mail { font: 800 clamp(26px, 4.6vw, 72px)/1 var(--disp); text-transform: uppercase; border-bottom: 3px solid; display: inline-block; padding-bottom: 6px; transition: letter-spacing .4s; }
+  .contact .mail:hover { letter-spacing: .02em; }
+  .contact .label::before { color: var(--ink); } .contact .link:hover { color: var(--paper); }
+  .soc { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: clamp(64px, 9vw, 120px); padding: 18px 0; border-top: 1px solid var(--ink); }
+
+  @media (max-width: 860px) {
+    .cols .wrap { grid-template-columns: repeat(2, 1fr); } .cols i:nth-child(n+3) { display: none; } .cols i:nth-child(2) { border-right: 1px solid var(--hair); }
+    .menu { display: block; }
+    .links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0 var(--pad) 16px; background: #000; }
+    .links.open { display: flex; } .links a { padding: 14px 0; font-size: 14px; }
+    .shot { left: 0; width: 100%; height: auto; bottom: 0; aspect-ratio: auto; }
+    .shot::after { background: linear-gradient(0deg, var(--ink) 30%, transparent 70%); }
+    .hero h1 { font-size: 21vw; } .hero-foot, .stats, .grid4, .case, .idx a, .idx div { grid-template-columns: 1fr; }
+    .hero-foot p { margin-bottom: 20px; } .stats { gap: 10px; }
+    .about h2, .about-body, .head h2 { grid-column: 1; } .about-body { padding-right: 0; } .label { margin-bottom: 20px; }
+    .rail { display: none; } .pipe .grid4 { gap: 56px; } .stage:first-child { grid-column: 1; } .stage p { min-height: 0; }
+    .case.flip .case-img { order: 0; } .case-body { padding: 28px 0 48px; }
+    .idx a, .idx div { gap: 6px; } .idx .mono, .idx .mono:last-child { padding: 0; text-align: left; }
+    .tl { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cols" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i></div></div>
+
+<header>
+  <nav class="wrap mono" aria-label="Main">
+    <a href="#home">Daffi / Izzuddin</a>
+    <button class="menu mono" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#about">01 About</a><a href="#skills">02 Skills</a><a href="#projects">03 Projects</a><a href="#achievements">04 Achievements</a><a href="#contact">05 Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="home" style="padding:0">
+    <figure class="shot">
+      <div class="frame">
+        <img src="Foto%20Professional.jpeg" alt="Muhammad Daffi Izzuddin in a black suit" width="1086" height="1448" fetchpriority="high">
+        <div class="wash"></div>
+        <div class="bbox corners" aria-hidden="true"><b>ID_01 · ENGINEER</b></div>
+      </div>
+    </figure>
+    <div class="wrap">
+      <p class="mono tag">Portfolio 2026 — Industrial Automation &amp; AI<br>Bandung, ID · <span id="clock"></span> WIB</p>
+      <h1 class="disp"><small>Muhammad</small><span class="ln">Daffi</span><span class="ln">Izzuddin<span class="em">.</span></span></h1>
+      <div class="hero-foot">
+        <p>Building intelligent systems through the integration of Industrial IoT, Artificial Intelligence, and Automation.</p>
+        <div><a class="btn" href="#projects">Explore work <span>→</span></a></div>
+        <div><a class="link" href="https://www.linkedin.com/in/muhammad-daffi-izzuddin-36b492319/" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="https://github.com/sidafi" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+      <div class="ruler" style="margin-top:28px"></div>
+      <div class="stats mono">
+        <div><b>1st Place — IoT</b>KMIPN 2026</div>
+        <div><b>3 Months Abroad</b>Wuhan, China</div>
+        <div><b>Industrial Informatics</b>POLMAN Bandung</div>
+        <div><b>Current Focus</b>Edge AI · IIoT</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper about" id="about">
+    <div class="wrap grid4">
+      <div class="mono label">01 — The Person</div>
+      <h2 class="disp rv">I build tech that bridges <span class="em">hardware</span> and <span class="em">software</span> to make industry run better.</h2>
+      <div></div>
+      <div class="about-body rv">
+        <p>I'm an Industrial Informatics Engineering student at Politeknik Manufaktur Bandung. Right now I'm deep into Edge AI, machine learning, IoT automation, and computer vision.</p>
+        <p>In 2026 I spent three months at Wuhan Vocational College of Software and Engineering in China, training on PLCs, CNC simulation, Siemens HMI development, and computer vision. I enjoy configuring hardware just as much as designing a clean interface.</p>
+      </div>
+      <ul class="facts rv">
+        <li class="mono">Institution<span>Politeknik Manufaktur Bandung</span></li>
+        <li class="mono">Program<span>Industrial Informatics Engineering</span></li>
+        <li class="mono">Organization<span>Robotic Engineers Society of POLMAN</span></li>
+        <li class="mono">Exploring<span>ML, IoT, Digital Twins</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="grid4 head"><div class="mono label">02 — Tech Stack</div><h2 class="disp rv">From sensor<br>to decision.</h2></div>
+      <div class="pipe">
+        <div class="rail" aria-hidden="true"><i></i></div>
+        <div class="grid4">
+          <article class="stage">
+            <div class="mono em">Stage 01 / Sense</div>
+            <h3>Hardware<br>&amp; IIoT</h3>
+            <p>Sensor nodes, wireless telemetry, and on-device dashboards.</p>
+            <ul class="spec">
+              <li>ESP32 / ESP32-S3<span class="mono">MCU</span></li><li>MQTT<span class="mono">Protocol</span></li><li>Sensor Integration<span class="mono">I/O</span></li>
+              <li>LVGL · SquareLine<span class="mono">HMI</span></li><li>Siemens PLC<span class="mono">Control</span></li>
+            </ul>
+          </article>
+          <article class="stage">
+            <div class="mono em">Stage 02 / Think</div>
+            <h3>Software<br>&amp; AI</h3>
+            <p>Models, the pipelines behind them, and the apps that serve them.</p>
+            <ul class="spec">
+              <li>Python<span class="mono">Language</span></li><li>C / C++<span class="mono">Language</span></li><li>scikit-learn<span class="mono">ML</span></li>
+              <li>Computer Vision<span class="mono">AI</span></li><li>Flask · Laravel · Flutter<span class="mono">Apps</span></li>
+            </ul>
+          </article>
+          <article class="stage">
+            <div class="mono em">Stage 03 / Make</div>
+            <h3>Design<br>&amp; Mfg</h3>
+            <p>Enclosures, brackets, and boards that hold the system together.</p>
+            <ul class="spec">
+              <li>SolidWorks<span class="mono">CAD</span></li><li>3D Modeling<span class="mono">CAD</span></li><li>Bambu Studio<span class="mono">3D Print</span></li><li>PCB Design<span class="mono">Electronics</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="grid4 head"><div class="mono label">03 — Featured Projects</div><h2 class="disp rv">Built, wired,<br>and <span class="em">tested.</span></h2></div>
+
+      <article class="case">
+        <a class="case-img" href="https://github.com/sidafi/MANDOR-3D-DESIGN-ASSET" target="_blank" rel="noopener">
+          <img src="https://raw.githubusercontent.com/sidafi/MANDOR-3D-DESIGN-ASSET/main/Asset%20Image/Propto%20Overview.png" alt="Isometric CAD view of the MANDOR conveyor prototype" loading="lazy">
+          <span class="mono">Fig. 01 — Conveyor rig, SolidWorks</span>
+        </a>
+        <div class="case-body">
+          <div class="mono em">Case 01 — Industrial IoT · Edge AI</div>
+          <h3 class="disp">Mandor</h3>
+          <div class="mono sub">Machine Analytics &amp; Network Diagnostics Operation Router</div>
+          <p>A predictive maintenance system for industrial conveyors. A sensor node streams machine telemetry over MQTT to a touchscreen HMI that scores machine health in real time. Built by a team of three.</p>
+          <dl>
+            <div><dt class="mono">Monitors</dt><dd>Temperature, current, vibration, speed</dd></div>
+            <div><dt class="mono">Built</dt><dd>ESP32-S3 HMI with 9 screens (LVGL 9.5), health score, SolidWorks rig and sensor mounts</dd></div>
+            <div><dt class="mono">Next</dt><dd>Extending the concept toward MES and ERP</dd></div>
+            <div><dt class="mono">Result</dt><dd>1st Place, IoT Category, KMIPN 2026</dd></div>
+          </dl>
+          <div class="go">
+            <a class="link" href="https://github.com/sidafi/MANDOR-Predictive-Maintenance-ESP32-4827S043-display-program" target="_blank" rel="noopener">HMI firmware ↗</a>
+            <a class="link" href="https://github.com/sidafi/MANDOR-3D-DESIGN-ASSET" target="_blank" rel="noopener">3D design assets ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <a class="case-img" href="https://github.com/sidafi/signaltree-expert-system" target="_blank" rel="noopener">
+          <img src="https://raw.githubusercontent.com/sidafi/signaltree-expert-system/main/docs/screenshots/dashboard.png" alt="SignalTree dashboard screenshot" loading="lazy">
+          <span class="mono">Fig. 02 — Dashboard</span>
+        </a>
+        <div class="case-body">
+          <div class="mono em">Case 02 — Machine Learning</div>
+          <h3 class="disp">Signal<br>Tree</h3>
+          <p>An explainable expert system. An ID3 decision tree learns its own IF–THEN rules from data, then serves Buy/Wait decisions you can trace node by node through a Flask web interface.</p>
+          <dl>
+            <div><dt class="mono">Stack</dt><dd>Python, scikit-learn, Flask</dd></div>
+            <div><dt class="mono">Context</dt><dd>Coursework, POLMAN Bandung</dd></div>
+          </dl>
+          <div class="go"><a class="link" href="https://github.com/sidafi/signaltree-expert-system" target="_blank" rel="noopener">View repository ↗</a></div>
+        </div>
+      </article>
+
+      <div class="idx">
+        <div><span class="mono">03 / Robotics</span><h3 class="disp">Robot Transporter</h3><p>Built and driven with my team for FUTURA 2025 at Universitas Padjadjaran. Finished 4th.</p></div>
+        <a href="https://github.com/sidafi/Flutter-App-Project---BMKG-Earthquake" target="_blank" rel="noopener"><span class="mono">04 / Mobile ↗</span><h3 class="disp">Gempa Nusantara</h3><p>Flutter app tracking Indonesian earthquakes with live BMKG data, maps, favorites, and alert thresholds.</p></a>
+        <a href="https://github.com/sidafi/Australia-Rain-Forecast-WeatherWise-" target="_blank" rel="noopener"><span class="mono">05 / ML ↗</span><h3 class="disp">WeatherWise</h3><p>Learning project predicting next-day rainfall from the WeatherAUS dataset, served with Streamlit.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="grid4 head" style="margin-bottom:0"><div class="mono label">04 — Achievements</div><h2 class="disp rv">The record<br>so far.</h2></div>
+      <div class="grid4 tl">
+        <article class="win"><div class="mono">2026</div><div class="disp rank">1st</div><h3>KMIPN 2026 — IoT Category</h3><p>National Polytechnic Informatics Competition, with MANDOR.</p></article>
+        <article><div class="mono">2026</div><div class="disp rank">3rd</div><h3>Politeknik Negeri Lampung IoT Competition</h3><p>Innovation &amp; Creativity category.</p></article>
+        <article><div class="mono">2026</div><div class="disp rank">3 Mo</div><h3>Training in Wuhan, China</h3><p>Wuhan Vocational College of Software and Engineering.</p></article>
+        <article><div class="mono">2025</div><div class="disp rank">4th</div><h3>FUTURA 2025 — Robot Transporter</h3><p>Electrical Engineering, Universitas Padjadjaran.</p></article>
+        <article><div class="mono">Batch 7</div><div class="disp rank">SIC</div><h3>Samsung Innovation Campus</h3><p>IoT track. Reached the second stage.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="mono label">05 — Contact</div>
+      <h2 class="disp rv">Have an idea?<br>Let's build it.</h2>
+      <a class="mail rv" href="mailto:izzudindaffi@gmail.com">izzudindaffi@gmail.com</a>
+      <div class="soc">
+        <a class="link" href="https://www.linkedin.com/in/muhammad-daffi-izzuddin-36b492319/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="link" href="https://github.com/sidafi" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="link" href="https://www.instagram.com/izzuddinmdaffi" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+      <footer class="mono"><span>© <span id="year"></span> Muhammad Daffi Izzuddin</span><a href="#home">Back to top ↑</a></footer>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const $$ = s => document.querySelectorAll(s);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Live Bandung time in the hero tag.
+  const clock = document.getElementById("clock");
+  const tick = () => clock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
+  tick(); setInterval(tick, 30000);
+
+  const header = document.querySelector("header");
+  addEventListener("scroll", () => header.classList.toggle("solid", scrollY > innerHeight - 80), { passive: true });
+
+  // Mobile menu
+  const menu = document.querySelector(".menu"), links = document.getElementById("links");
+  const setMenu = open => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+  menu.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+  links.addEventListener("click", e => e.target.closest("a") && setMenu(false));
+
+  // Active nav link follows the section in view.
+  const map = new Map([...$$(".links a")].map(a => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    map.forEach(a => a.classList.remove("active")); map.get(e.target.id)?.classList.add("active");
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("section[id]").forEach(s => io.observe(s));
+
+  // Motion. Without GSAP or with reduced motion, everything stays visible and static.
+  if (window.gsap && window.ScrollTrigger && !reduced) {
+    gsap.registerPlugin(ScrollTrigger);
+    const once = (trigger, start = "top 85%") => ({ trigger, start, once: true });
+
+    // Split the name into letters; nested spans (the accent dot) stay whole.
+    $$(".hero .ln").forEach(ln => [...ln.childNodes].forEach(n => {
+      if (n.nodeType !== 3) return n.classList.add("ch");
+      n.replaceWith(...[...n.textContent].map(c => Object.assign(document.createElement("span"), { className: "ch", textContent: c })));
+    }));
+
+    gsap.timeline({ defaults: { ease: "expo.out" } })
+      .from(".shot", { clipPath: "inset(0 0 100% 0)", duration: 1.4 }, 0)
+      .from(".frame img", { scale: 1.25, duration: 2 }, 0)
+      .from(".hero .ch", { yPercent: 105, duration: 1.1, stagger: .035 }, .2)
+      .from(".hero h1 small, .hero .tag, .hero-foot > *, .stats > *", { y: 20, opacity: 0, duration: .9, stagger: .06 }, .7)
+      .from(".hero .ruler", { scaleX: 0, transformOrigin: "0 50%", duration: 1.4 }, .7)
+      .from(".bbox", { scale: 1.6, opacity: 0, duration: .7, ease: "power4.out" }, 1.3)
+      .from(".bbox b", { opacity: 0, duration: .1, repeat: 4, yoyo: true }, 1.9);
+    gsap.to(".frame", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+    $$(".rv").forEach(el => gsap.from(el, { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: once(el) }));
+    $$("section:not(.hero) .label").forEach(el => gsap.from(el, { x: -20, opacity: 0, duration: .7, scrollTrigger: once(el) }));
+    gsap.from(".stage", { y: 60, opacity: 0, duration: 1, stagger: .15, ease: "expo.out", scrollTrigger: once(".pipe") });
+    gsap.from(".rail", { scaleX: 0, transformOrigin: "0 50%", duration: 1.6, ease: "expo.out", scrollTrigger: once(".pipe") });
+    $$(".spec").forEach(ul => gsap.from(ul.children, { opacity: 0, x: -14, duration: .5, stagger: .05, scrollTrigger: once(ul) }));
+    $$(".case").forEach(c => {
+      gsap.from(c.querySelector(".case-img"), { clipPath: "inset(0 100% 0 0)", duration: 1.3, ease: "expo.out", scrollTrigger: once(c, "top 80%") });
+      gsap.from(c.querySelector(".case-body").children, { y: 30, opacity: 0, duration: .8, stagger: .07, ease: "power3.out", scrollTrigger: once(c, "top 75%") });
+    });
+    gsap.from(".idx > *", { y: 30, opacity: 0, duration: .7, stagger: .1, scrollTrigger: once(".idx") });
+    gsap.from(".tl article", { y: 50, opacity: 0, duration: .9, stagger: .1, ease: "expo.out", scrollTrigger: once(".tl") });
+    gsap.from(".soc a", { y: 16, opacity: 0, duration: .6, stagger: .08, scrollTrigger: once(".soc", "top 95%") });
+  }
+</script>
+</body>
+</html>

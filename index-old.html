@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izzudin Daffi — Portofolio</title>
+<meta name="description" content="Portofolio Izzudin Daffi: proyek, keahlian, dan pengalaman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFA; --fg: #09090B; --card: #FFFFFF; --muted: #E8ECF0; --muted-fg: #475569;
+    --border: #E4E4E7; --primary: #18181B; --on-primary: #FFFFFF; --accent: #2563EB; --accent-2: #7C3AED;
+    --radius: 8px; --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #09090B; --fg: #FAFAFA; --card: #121214; --muted: #27272A; --muted-fg: #A1A1AA;
+      --border: #27272A; --primary: #FAFAFA; --on-primary: #09090B; --accent: #60A5FA; --accent-2: #A78BFA;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #09090B; --fg: #FAFAFA; --card: #121214; --muted: #27272A; --muted-fg: #A1A1AA;
+    --border: #27272A; --primary: #FAFAFA; --on-primary: #09090B; --accent: #60A5FA; --accent-2: #A78BFA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: "Archivo", system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+  a { color: inherit; }
+  img { display: block; }
+  .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 768px) { .wrap { padding: 0 32px; } }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; background: var(--primary); color: var(--on-primary); padding: 8px 12px; z-index: 100; }
+  .grad { background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  /* Scroll progress */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+  @supports (animation-timeline: scroll()) { .progress { animation: grow linear both; animation-timeline: scroll(root); } }
+  @keyframes grow { to { transform: scaleX(1); } }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: none; list-style: none; gap: 28px; }
+  .nav-links a { position: relative; text-decoration: none; color: var(--muted-fg); font-weight: 500; transition: color .2s; padding: 6px 0; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .nav-links a:hover, .nav-links a.active { color: var(--fg); }
+  .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+  @media (min-width: 768px) { .nav-links { display: flex; } }
+  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--fg); cursor: pointer; transition: border-color .2s, transform .25s; }
+  .icon-btn:hover { border-color: var(--fg); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: var(--radius); font-weight: 600; text-decoration: none; border: 1px solid var(--fg); cursor: pointer; will-change: transform; transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s, color .2s; }
+  .btn .ico { width: 18px; height: 18px; transition: transform .25s; }
+  .btn:hover .ico.arrow { transform: translateX(4px); }
+  .btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .btn-ghost { background: transparent; color: var(--fg); }
+  .btn-ghost:hover { background: var(--fg); color: var(--bg); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; isolation: isolate; padding: 88px 0 80px; border-bottom: 1px solid var(--border); }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 30%, transparent 80%); }
+  .hero::before { content: ""; position: absolute; z-index: -2; width: 60vmax; height: 60vmax; left: 40%; top: -30%; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%); filter: blur(40px); animation: drift 16s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(-25%, 20%) scale(1.15); } }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.15fr 1fr; } }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 500; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); margin-bottom: 28px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, #16A34A 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+  .hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; max-width: 14ch; }
+  .hero h1 em { font-style: normal; }
+  .hero h1 .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(14px); animation: wordIn .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
+  @keyframes wordIn { to { opacity: 1; filter: none; transform: none; } }
+  .rise { opacity: 0; transform: translateY(14px); animation: wordIn .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0ms); }
+  .hero p.lead { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--muted-fg); max-width: 54ch; margin: 24px 0 36px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 56px; max-width: 600px; }
+  .stats div { background: var(--card); padding: 18px 20px; }
+  .stats b { display: block; font-family: "Space Grotesk"; font-size: 1.75rem; }
+  .stats span { font-size: .875rem; color: var(--muted-fg); }
+
+  /* Hero orbit of tech icons */
+  .orbit { display: none; position: relative; width: 440px; height: 440px; margin-left: auto; }
+  @media (min-width: 1024px) { .orbit { display: block; } }
+  .ring { position: absolute; inset: 0; margin: auto; width: calc(var(--r) * 2); height: calc(var(--r) * 2); border: 1px dashed var(--border); border-radius: 50%; animation: spin var(--t) linear infinite; }
+  .ring.rev { animation-direction: reverse; }
+  .ring .ic { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1)); }
+  .ring .ic span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 14px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 8px 24px -12px rgba(0,0,0,.5); animation: spin var(--t) linear infinite reverse; }
+  .ring.rev .ic span { animation-direction: normal; }
+  .ring .ic img { width: 26px; height: 26px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .core { position: absolute; inset: 0; margin: auto; width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font: 700 2.5rem "Space Grotesk"; letter-spacing: -0.04em;
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 80px color-mix(in srgb, var(--accent) 50%, transparent); animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 110px color-mix(in srgb, var(--accent) 60%, transparent); } }
+
+  /* Tech marquee */
+  .marquee { border-bottom: 1px solid var(--border); padding: 20px 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee .track { display: flex; width: max-content; animation: scroll 32s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee ul { display: flex; gap: 48px; padding-right: 48px; list-style: none; }
+  .marquee li { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk"; font-weight: 600; font-size: 1.1rem; color: var(--muted-fg); white-space: nowrap; transition: color .2s; }
+  .marquee li img { width: 24px; height: 24px; filter: grayscale(1) opacity(.7); transition: filter .3s; }
+  .marquee li:hover { color: var(--fg); }
+  .marquee li:hover img { filter: none; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { position: relative; isolation: isolate; overflow: hidden; padding: 96px 0; border-bottom: 1px solid var(--border); }
+  .bgnum { position: absolute; z-index: -1; right: -2%; top: 24px; font: 700 clamp(8rem, 22vw, 18rem)/1 "Space Grotesk"; color: transparent; -webkit-text-stroke: 1px var(--border); pointer-events: none; user-select: none; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: "Space Grotesk"; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .eyebrow .ico { width: 16px; height: 16px; }
+  .eyebrow::after { content: ""; width: 40px; height: 1px; background: currentColor; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 44px; max-width: 20ch; }
+  h2 .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+  h2 .wi { display: inline-block; }
+
+  .about { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .about { grid-template-columns: 1.4fr 1fr; } }
+  .about p { color: var(--muted-fg); margin-bottom: 16px; font-size: 1.05rem; }
+  .about p strong { color: var(--fg); }
+  .facts { list-style: none; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .facts li { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .facts li:last-child { border-bottom: 0; }
+  .facts .ico { color: var(--accent); width: 18px; height: 18px; }
+  .facts span { color: var(--muted-fg); }
+  .facts b { margin-left: auto; text-align: right; overflow-wrap: anywhere; }
+
+  .card { position: relative; isolation: isolate; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: border-color .2s; }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+  /* Spotlight (port of 21st.dev @kevingirelli/spotlight) */
+  .card::before, .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .card::before { z-index: -1; background: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+  .card::after { z-index: 3; padding: 1px; background: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 70%, transparent), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .card:hover::before, .card:hover::after, .card:focus-within::before, .card:focus-within::after { opacity: 1; }
+
+  .skills { display: grid; gap: 16px; perspective: 1000px; }
+  @media (min-width: 700px) { .skills { grid-template-columns: repeat(3, 1fr); } }
+  .skill-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .badge { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .badge { transform: rotate(-8deg) scale(1.08); }
+  .skill-head h3 { font-size: 1.15rem; }
+  .skill-head p { font-size: .85rem; color: var(--muted-fg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .tags li { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; padding: 5px 10px; background: var(--muted); border-radius: 6px; }
+  .tags img { width: 14px; height: 14px; }
+
+  .projects { display: grid; gap: 20px; }
+  @media (min-width: 800px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+  .project { display: flex; flex-direction: column; padding: 0; overflow: hidden; transform-style: preserve-3d; }
+  .thumb { --c: var(--accent); position: relative; aspect-ratio: 16/9; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--c) 45%, transparent), transparent 60%), radial-gradient(circle at 10% 100%, color-mix(in srgb, var(--c) 25%, transparent), transparent 55%), var(--muted); }
+  .thumb::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--fg) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--fg) 8%, transparent) 1px, transparent 1px); background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(circle at center, #000, transparent 75%); mask-image: radial-gradient(circle at center, #000, transparent 75%); }
+  .thumb .big { position: relative; width: 88px; height: 88px; border-radius: 22px; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #000)); box-shadow: 0 20px 50px -15px var(--c), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .thumb .big .ico { width: 40px; height: 40px; }
+  .project:hover .thumb .big { transform: translateY(-6px) rotate(-6deg) scale(1.06); }
+  .thumb .n { position: absolute; left: 20px; top: 14px; font: 700 2.2rem "Space Grotesk"; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--fg) 35%, transparent); }
+  .project .body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .project h3 { font-size: 1.2rem; }
+  .project p { color: var(--muted-fg); }
+  .project .links { display: flex; gap: 20px; margin-top: auto; padding-top: 8px; }
+  .project .links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; min-height: 44px; }
+  .project .links a:hover { color: var(--accent); }
+  .project .links .ico { width: 16px; height: 16px; transition: transform .25s; }
+  .project .links a:hover .ico { transform: translate(2px, -2px); }
+
+  .timeline { position: relative; padding-left: 64px; }
+  .timeline ol { list-style: none; }
+  .timeline .line, .timeline .fill { position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline .fill { background: linear-gradient(var(--accent), var(--accent-2)); transform-origin: top; transform: scaleY(1); }
+  .timeline li { position: relative; padding-bottom: 44px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline .dot { position: absolute; left: -64px; top: -2px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--accent); color: var(--accent); }
+  .timeline .dot .ico { width: 18px; height: 18px; }
+  .timeline .item { padding: 20px 24px; }
+  .timeline time { font-size: .85rem; color: var(--accent); font-family: "Space Grotesk"; font-weight: 600; }
+  .timeline h3 { font-size: 1.2rem; margin: 4px 0; }
+  .timeline h3 small { font-weight: 500; color: var(--muted-fg); font-size: 1rem; }
+  .timeline p { color: var(--muted-fg); max-width: 65ch; }
+
+  .contact { text-align: center; border-bottom: 0; }
+  .contact .eyebrow { justify-content: center; }
+  .contact h2 { margin: 0 auto 16px; font-size: clamp(2.4rem, 6vw, 4.25rem); max-width: 16ch; }
+  .contact p { color: var(--muted-fg); max-width: 50ch; margin: 0 auto 32px; }
+  .contact .cta { justify-content: center; }
+  .contact::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -40%; width: 70vmax; height: 50vmax; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent); filter: blur(30px); }
+  .socials { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+  .socials .icon-btn:hover { transform: translateY(-3px); }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--border); font-size: .875rem; color: var(--muted-fg); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; }
+    .rise, .hero h1 .w { opacity: 1; transform: none; filter: none; }
+    .btn, .card, .badge, .thumb .big { transition: none; }
+    .marquee .track { width: auto; }
+    .marquee ul { flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 0 16px; }
+    .marquee ul + ul { display: none; }
+  }
+</style>
+</head>
+<body>
+<!-- Lucide icon sprite (lucide.dev, ISC) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1"/><rect x="2" y="14" width="20" height="7" rx="1"/><path d="M6 6.5h.01M6 17.5h.01"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7M7 16h10"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Lewati ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header>
+  <nav class="wrap" aria-label="Navigasi utama">
+    <a class="logo" href="#top">daffi<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#proyek">Proyek</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <button class="icon-btn" id="theme" type="button" aria-label="Ganti tema terang/gelap"><svg class="ico"><use href="#i-moon"/></svg></button>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <canvas id="grid" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status rise"><i aria-hidden="true"></i> Terbuka untuk peluang baru</p>
+        <h1>Halo, saya Izzudin Daffi. Saya membangun <em class="grad">perangkat lunak</em> yang berguna.</h1>
+        <p class="lead rise" style="--d:900ms">Developer yang fokus pada aplikasi web dan sistem terhubung perangkat keras. Saya suka mengubah masalah rumit jadi solusi yang sederhana dan andal.</p>
+        <div class="cta rise" style="--d:1050ms">
+          <a class="btn btn-primary" href="#proyek">Lihat Proyek <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="mailto:izzudindaffi@gmail.com"><svg class="ico"><use href="#i-mail"/></svg> Hubungi Saya</a>
+        </div>
+        <dl class="stats rise" style="--d:1200ms">
+          <div><dt><b data-count="3">3+</b></dt><dd><span>Tahun belajar</span></dd></div>
+          <div><dt><b data-count="10">10+</b></dt><dd><span>Proyek selesai</span></dd></div>
+          <div><dt><b data-count="5">5+</b></dt><dd><span>Teknologi utama</span></dd></div>
+        </dl>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="ring" style="--r:200px; --t:48s">
+          <div class="ic" style="--a:0deg"><span><img src="https://cdn.simpleicons.org/python" alt=""></span></div>
+          <div class="ic" style="--a:72deg"><span><img src="https://cdn.simpleicons.org/react" alt=""></span></div>
+          <div class="ic" style="--a:144deg"><span><img src="https://cdn.simpleicons.org/javascript" alt=""></span></div>
+          <div class="ic" style="--a:216deg"><span><img src="https://cdn.simpleicons.org/nodedotjs" alt=""></span></div>
+          <div class="ic" style="--a:288deg"><span><img src="https://cdn.simpleicons.org/git" alt=""></span></div>
+        </div>
+        <div class="ring rev" style="--r:124px; --t:32s">
+          <div class="ic" style="--a:30deg"><span><img src="https://cdn.simpleicons.org/tailwindcss" alt=""></span></div>
+          <div class="ic" style="--a:150deg"><span><img src="https://cdn.simpleicons.org/arduino" alt=""></span></div>
+          <div class="ic" style="--a:270deg"><span><img src="https://cdn.simpleicons.org/linux" alt=""></span></div>
+        </div>
+        <div class="core">ID</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Teknologi yang saya gunakan">
+    <div class="track">
+      <ul>
+        <li><img src="https://cdn.simpleicons.org/python" alt="">Python</li>
+        <li><img src="https://cdn.simpleicons.org/javascript" alt="">JavaScript</li>
+        <li><img src="https://cdn.simpleicons.org/react" alt="">React</li>
+        <li><img src="https://cdn.simpleicons.org/nodedotjs" alt="">Node.js</li>
+        <li><img src="https://cdn.simpleicons.org/tailwindcss" alt="">Tailwind</li>
+        <li><img src="https://cdn.simpleicons.org/mysql" alt="">MySQL</li>
+        <li><img src="https://cdn.simpleicons.org/arduino" alt="">Arduino</li>
+        <li><img src="https://cdn.simpleicons.org/git" alt="">Git</li>
+        <li><img src="https://cdn.simpleicons.org/linux" alt="">Linux</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><img src="https://cdn.simpleicons.org/python" alt="">Python</li>
+        <li><img src="https://cdn.simpleicons.org/javascript" alt="">JavaScript</li>
+        <li><img src="https://cdn.simpleicons.org/react" alt="">React</li>
+        <li><img src="https://cdn.simpleicons.org/nodedotjs" alt="">Node.js</li>
+        <li><img src="https://cdn.simpleicons.org/tailwindcss" alt="">Tailwind</li>
+        <li><img src="https://cdn.simpleicons.org/mysql" alt="">MySQL</li>
+        <li><img src="https://cdn.simpleicons.org/arduino" alt="">Arduino</li>
+        <li><img src="https://cdn.simpleicons.org/git" alt="">Git</li>
+        <li><img src="https://cdn.simpleicons.org/linux" alt="">Linux</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="tentang">
+    <span class="bgnum" aria-hidden="true">01</span>
+    <div class="wrap">
+      <p class="eyebrow"><svg class="ico"><use href="#i-user"/></svg>Tentang</p>
+      <h2>Sedikit tentang saya</h2>
+      <div class="about">
+        <div class="about-text">
+          <p>Saya <strong>Izzudin Daffi</strong>, developer yang senang membangun produk dari ide hingga rilis. Fokus saya ada pada kode yang rapi, antarmuka yang mudah dipakai, dan sistem yang tetap stabil saat dipakai banyak orang.</p>
+          <p>Di luar pekerjaan, saya bereksperimen dengan mikrokontroler, otomasi, dan alat kecil yang mempermudah pekerjaan sehari-hari.</p>
+        </div>
+        <ul class="facts">
+          <li><svg class="ico"><use href="#i-pin"/></svg><span>Lokasi</span><b>Indonesia</b></li>
+          <li><svg class="ico"><use href="#i-target"/></svg><span>Fokus</span><b>Web &amp; IoT</b></li>
+          <li><svg class="ico"><use href="#i-globe"/></svg><span>Bahasa</span><b>Indonesia, Inggris</b></li>
+          <li><svg class="ico"><use href="#i-mail"/></svg><span>Email</span><b>izzudindaffi@gmail.com</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="keahlian">
+    <span class="bgnum" aria-hidden="true">02</span>
+    <div class="wrap">
+      <p class="eyebrow"><svg class="ico"><use href="#i-zap"/></svg>Keahlian</p>
+      <h2>Alat yang saya gunakan setiap hari</h2>
+      <div class="skills">
+        <div class="card skill">
+          <div class="skill-head"><span class="badge"><svg class="ico"><use href="#i-code"/></svg></span><div><h3>Frontend</h3><p>Antarmuka cepat &amp; responsif</p></div></div>
+          <ul class="tags">
+            <li><img src="https://cdn.simpleicons.org/html5" alt="">HTML</li><li><img src="https://cdn.simpleicons.org/css" alt="">CSS</li>
+            <li><img src="https://cdn.simpleicons.org/javascript" alt="">JavaScript</li><li><img src="https://cdn.simpleicons.org/react" alt="">React</li>
+            <li><img src="https://cdn.simpleicons.org/tailwindcss" alt="">Tailwind</li>
+          </ul>
+        </div>
+        <div class="card skill">
+          <div class="skill-head"><span class="badge"><svg class="ico"><use href="#i-server"/></svg></span><div><h3>Backend</h3><p>API &amp; data yang andal</p></div></div>
+          <ul class="tags">
+            <li><img src="https://cdn.simpleicons.org/python" alt="">Python</li><li><img src="https://cdn.simpleicons.org/nodedotjs" alt="">Node.js</li>
+            <li><img src="https://cdn.simpleicons.org/mysql" alt="">SQL</li><li>REST API</li>
+          </ul>
+        </div>
+        <div class="card skill">
+          <div class="skill-head"><span class="badge"><svg class="ico"><use href="#i-cpu"/></svg></span><div><h3>Hardware &amp; Tools</h3><p>Dari sensor ke layar</p></div></div>
+          <ul class="tags">
+            <li><img src="https://cdn.simpleicons.org/arduino" alt="">Arduino</li><li>Serial/COM</li>
+            <li><img src="https://cdn.simpleicons.org/git" alt="">Git</li><li><img src="https://cdn.simpleicons.org/linux" alt="">Linux</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <span class="bgnum" aria-hidden="true">03</span>
+    <div class="wrap">
+      <p class="eyebrow"><svg class="ico"><use href="#i-folder"/></svg>Proyek</p>
+      <h2>Karya pilihan</h2>
+      <div class="projects">
+        <article class="card project">
+          <div class="thumb" style="--c:#2563EB"><span class="n" aria-hidden="true">01</span><span class="big"><svg class="ico"><use href="#i-activity"/></svg></span></div>
+          <div class="body">
+            <h3>Dashboard Monitoring IoT</h3>
+            <p>Dashboard real-time untuk membaca data sensor lewat port serial dan menampilkannya dalam grafik.</p>
+            <ul class="tags"><li><img src="https://cdn.simpleicons.org/python" alt="">Python</li><li>Serial</li><li>Chart.js</li></ul>
+            <div class="links"><a href="#">Demo <svg class="ico"><use href="#i-out"/></svg></a><a href="#">Kode <svg class="ico"><use href="#i-out"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="--c:#7C3AED"><span class="n" aria-hidden="true">02</span><span class="big"><svg class="ico"><use href="#i-checks"/></svg></span></div>
+          <div class="body">
+            <h3>Aplikasi Manajemen Tugas</h3>
+            <p>Aplikasi web untuk mencatat dan mengatur tugas tim, lengkap dengan login dan filter status.</p>
+            <ul class="tags"><li><img src="https://cdn.simpleicons.org/react" alt="">React</li><li><img src="https://cdn.simpleicons.org/nodedotjs" alt="">Node.js</li><li><img src="https://cdn.simpleicons.org/mysql" alt="">SQL</li></ul>
+            <div class="links"><a href="#">Demo <svg class="ico"><use href="#i-out"/></svg></a><a href="#">Kode <svg class="ico"><use href="#i-out"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="--c:#059669"><span class="n" aria-hidden="true">03</span><span class="big"><svg class="ico"><use href="#i-bag"/></svg></span></div>
+          <div class="body">
+            <h3>Landing Page UMKM</h3>
+            <p>Website promosi responsif untuk usaha lokal, dioptimalkan untuk kecepatan dan SEO.</p>
+            <ul class="tags"><li><img src="https://cdn.simpleicons.org/html5" alt="">HTML</li><li><img src="https://cdn.simpleicons.org/tailwindcss" alt="">Tailwind</li></ul>
+            <div class="links"><a href="#">Demo <svg class="ico"><use href="#i-out"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="--c:#EA580C"><span class="n" aria-hidden="true">04</span><span class="big"><svg class="ico"><use href="#i-terminal"/></svg></span></div>
+          <div class="body">
+            <h3>Utilitas Teks Python</h3>
+            <p>Kumpulan skrip kecil untuk memproses teks, seperti membalik string dan merapikan data.</p>
+            <ul class="tags"><li><img src="https://cdn.simpleicons.org/python" alt="">Python</li><li>CLI</li></ul>
+            <div class="links"><a href="#">Kode <svg class="ico"><use href="#i-out"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <span class="bgnum" aria-hidden="true">04</span>
+    <div class="wrap">
+      <p class="eyebrow"><svg class="ico"><use href="#i-history"/></svg>Pengalaman</p>
+      <h2>Perjalanan saya</h2>
+      <div class="timeline">
+        <span class="line" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span>
+        <ol>
+        <li>
+          <span class="dot" aria-hidden="true"><svg class="ico"><use href="#i-briefcase"/></svg></span>
+          <div class="card item">
+            <time>2025 — Sekarang</time>
+            <h3>Web Developer <small>· Freelance</small></h3>
+            <p>Membangun website dan aplikasi untuk klien, dari desain hingga deploy.</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true"><svg class="ico"><use href="#i-flask"/></svg></span>
+          <div class="card item">
+            <time>2024 — 2025</time>
+            <h3>Asisten Lab <small>· Kampus</small></h3>
+            <p>Membimbing praktikum pemrograman dan mikrokontroler untuk mahasiswa.</p>
+          </div>
+        </li>
+        <li>
+          <span class="dot" aria-hidden="true"><svg class="ico"><use href="#i-cap"/></svg></span>
+          <div class="card item">
+            <time>2022 — Sekarang</time>
+            <h3>Mahasiswa <small>· Teknik Informatika</small></h3>
+            <p>Fokus pada rekayasa perangkat lunak dan sistem tertanam.</p>
+          </div>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="contact">
+    <div class="wrap">
+      <p class="eyebrow"><svg class="ico"><use href="#i-send"/></svg>Kontak</p>
+      <h2>Mari bekerja <span class="grad">sama</span></h2>
+      <p class="contact-lead">Punya proyek, tawaran kerja, atau sekadar ingin menyapa? Kirim email, saya biasanya membalas dalam 1–2 hari.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:izzudindaffi@gmail.com"><svg class="ico"><use href="#i-mail"/></svg> izzudindaffi@gmail.com</a>
+      </div>
+      <div class="socials">
+        <a class="icon-btn" href="#" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a class="icon-btn" href="#" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Izzudin Daffi</span>
+    <a href="#top">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const root = document.documentElement;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const $$ = s => document.querySelectorAll(s);
+
+  // Theme toggle: remembers choice, falls back to system preference.
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Wrap each word of an element in spans; keeps nested tags (e.g. <em>) intact.
+  // A .grad element stays whole: background-clip:text breaks if its words are split.
+  function splitWords(el, make) {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 1 && n.classList.contains("grad")) {
+        const ph = document.createComment("");
+        n.before(ph);
+        return ph.replaceWith(make(n, i++));
+      }
+      if (n.nodeType === 1) return walk(n);
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        frag.append(/^\s+$/.test(part) ? part : make(part, i++));
+      });
+      n.replaceWith(frag);
+    });
+    walk(el);
+  }
+  splitWords(document.querySelector(".hero h1"), (word, i) => {
+    const s = document.createElement("span");
+    s.className = "w"; s.style.setProperty("--i", i); s.append(word);
+    return s;
+  });
+
+  // Active nav link follows the section in view.
+  const links = new Map([...$$(".nav-links a")].map(a => [a.hash.slice(1), a]));
+  const navIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); links.get(e.target.id)?.classList.add("active"); }
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("section[id]").forEach(s => navIO.observe(s));
+
+  // Spotlight: cards track pointer position in CSS vars.
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const card = e.target.closest?.(".card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--x", `${e.clientX - r.left}px`);
+    card.style.setProperty("--y", `${e.clientY - r.top}px`);
+  });
+
+  // Magnetic buttons.
+  if (fine && !reduced) $$(".btn, .socials .icon-btn").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+    });
+    b.addEventListener("pointerleave", () => b.style.transform = "");
+  });
+
+  // Stats count up once visible.
+  if (!reduced) {
+    const co = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      co.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count;
+      el.textContent = "0+";
+      setTimeout(() => {
+        const t0 = performance.now();
+        const step = now => {
+          const p = Math.min(Math.max((now - t0) / 1400, 0), 1);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + "+";
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, 1200);
+    }));
+    $$("[data-count]").forEach(el => co.observe(el));
+  }
+
+  // Hero dot grid: dots near the eased cursor glow in the accent color and push outward.
+  (() => {
+    const cv = document.getElementById("grid"), ctx = cv.getContext("2d"), hero = cv.parentElement;
+    const GAP = 28, R = 170;
+    let w = 0, h = 0, mx = -1e4, my = -1e4, cx = -1e4, cy = -1e4, raf = 0;
+    const draw = () => {
+      raf = 0;
+      cx += (mx - cx) * 0.15; cy += (my - cy) * 0.15;
+      if (mx < -1e3) { cx = mx; cy = my; }
+      const cs = getComputedStyle(root);
+      const base = cs.getPropertyValue("--muted-fg").trim(), acc = cs.getPropertyValue("--accent").trim();
+      ctx.clearRect(0, 0, w, h);
+      for (let x = GAP / 2; x < w; x += GAP) for (let y = GAP / 2; y < h; y += GAP) {
+        const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, t = Math.max(0, 1 - d / R);
+        ctx.globalAlpha = t ? 0.25 + 0.75 * t : 0.22;
+        ctx.fillStyle = t ? acc : base;
+        ctx.beginPath();
+        ctx.arc(x + dx / d * t * 10, y + dy / d * t * 10, 1.1 + 1.6 * t, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (Math.abs(mx - cx) + Math.abs(my - cy) > 0.5) raf = requestAnimationFrame(draw);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    new ResizeObserver(() => {
+      const dpr = devicePixelRatio || 1;
+      w = hero.clientWidth; h = hero.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      queue();
+    }).observe(hero);
+    if (fine && !reduced) {
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (cx < -1e3) { cx = mx; cy = my; } queue(); });
+      hero.addEventListener("pointerleave", () => { mx = my = -1e4; queue(); });
+    }
+    new MutationObserver(queue).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", queue);
+  })();
+
+  // Scroll choreography (GSAP). Without GSAP or with reduced motion, everything stays visible and static.
+  if (window.gsap && window.ScrollTrigger && !reduced) {
+    gsap.registerPlugin(ScrollTrigger);
+    const st = (trigger, start = "top 85%") => ({ trigger, start, once: true });
+    // For elements that also have a CSS transform transition: switch it off while GSAP drives them.
+    const tame = sel => { gsap.set(sel, { transition: "none" }); return { onComplete: () => gsap.set(sel, { clearProps: "transition,transform" }) }; };
+
+    // Hero: orbit pops in, then hero drifts apart as you scroll away.
+    gsap.from(".orbit", { scale: .6, opacity: 0, rotate: -40, duration: 1.6, ease: "expo.out", delay: .5 });
+    gsap.to(".hero-copy", { y: -90, opacity: .15, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".orbit", { y: 120, scale: .85, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+    // Marquee: GSAP loop that speeds up with scroll velocity.
+    const track = document.querySelector(".marquee .track");
+    track.style.animation = "none";
+    const loop = gsap.to(track, { xPercent: -50, duration: 32, ease: "none", repeat: -1 });
+    let boost = 1;
+    ScrollTrigger.create({ onUpdate: s => { boost = 1 + Math.min(Math.abs(s.getVelocity()) / 300, 5); } });
+    gsap.ticker.add(() => { boost += (1 - boost) * 0.05; loop.timeScale(document.querySelector(".marquee:hover") ? 0 : boost); });
+
+    // Every section: big number parallax, eyebrow slide, heading words rise from a mask.
+    $$("section").forEach(sec => {
+      const num = sec.querySelector(".bgnum");
+      if (num) gsap.fromTo(num, { yPercent: -20 }, { yPercent: 40, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.from(sec.querySelector(".eyebrow"), { x: -30, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: st(sec, "top 80%") });
+      const h2 = sec.querySelector("h2");
+      splitWords(h2, word => {
+        const m = document.createElement("span"), i = document.createElement("span");
+        m.className = "wm"; i.className = "wi"; i.append(word); m.append(i);
+        return m;
+      });
+      gsap.from(h2.querySelectorAll(".wi"), { yPercent: 110, rotate: 6, duration: 1, ease: "expo.out", stagger: .07, scrollTrigger: st(h2) });
+    });
+
+    // Tentang
+    gsap.from(".about-text p", { y: 40, opacity: 0, duration: .9, ease: "power3.out", stagger: .15, scrollTrigger: st(".about") });
+    gsap.from(".facts li", { x: 40, opacity: 0, duration: .7, ease: "power3.out", stagger: .08, scrollTrigger: st(".facts") });
+
+    // Keahlian: cards flip up in 3D, then tags pop.
+    gsap.from(".skill", { y: 80, rotateX: -35, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .15, transformOrigin: "50% 100%", scrollTrigger: st(".skills") });
+    gsap.from(".skill .tags li", { scale: .5, opacity: 0, duration: .5, ease: "back.out(2)", stagger: .03, delay: .5, scrollTrigger: st(".skills") });
+    gsap.from(".skill .badge", { rotate: -90, scale: 0, duration: .9, ease: "back.out(1.8)", stagger: .15, delay: .3, scrollTrigger: st(".skills"), ...tame(".skill .badge") });
+
+    // Proyek: clip-path reveal, icon parallax inside the thumbnail.
+    $$(".project").forEach((card, i) => {
+      gsap.fromTo(card, { clipPath: "inset(18% 12% 18% 12% round 24px)", opacity: 0, y: 60 },
+        { clipPath: "inset(0% 0% 0% 0% round 8px)", opacity: 1, y: 0, duration: 1.2, ease: "expo.out", delay: (i % 2) * .12, scrollTrigger: st(card, "top 88%"),
+          onComplete: () => gsap.set(card, { clearProps: "clipPath" }) });
+      gsap.fromTo(card.querySelector(".big"), { y: 30 }, { y: -30, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+
+    // Pengalaman: line fills as you scroll, items slide in, dots pop.
+    gsap.fromTo(".timeline .fill", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".timeline", start: "top 70%", end: "bottom 60%", scrub: true } });
+    $$(".timeline li").forEach(li => {
+      gsap.from(li.querySelector(".item"), { x: 60, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: st(li, "top 80%") });
+      gsap.from(li.querySelector(".dot"), { scale: 0, rotate: -180, duration: .8, ease: "back.out(2)", scrollTrigger: st(li, "top 80%") });
+    });
+
+    // Kontak
+    gsap.from(".contact-lead, .contact .cta", { y: 30, opacity: 0, duration: .9, ease: "power3.out", stagger: .12, scrollTrigger: st(".contact") });
+    gsap.from(".socials a", { y: 30, scale: .6, opacity: 0, duration: .7, ease: "back.out(2)", stagger: .1, scrollTrigger: st(".socials", "top 95%"), ...tame(".socials a") });
+
+    // Project cards tilt toward the cursor.
+    if (fine) $$(".project").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        gsap.to(card, { rotationY: ((e.clientX - r.left) / r.width - .5) * 8, rotationX: -((e.clientY - r.top) / r.height - .5) * 8, transformPerspective: 900, duration: .5, ease: "power2.out" });
+      });
+      card.addEventListener("pointerleave", () => gsap.to(card, { rotationX: 0, rotationY: 0, duration: .7, ease: "power3.out" }));
+    });
+  }
+</script>
+</body>
+</html>

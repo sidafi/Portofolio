@@ -6,7 +6,7 @@ AI & IoT enthusiast. Industrial Informatics Engineering student at Politeknik Ma
 
 ## Preview
 
-<!-- PREVIEW: replace this line with the screenshot (edit this file on GitHub and drag preview.png here) -->
+<img width="1440" height="900" alt="preview" src="https://github.com/user-attachments/assets/2562b18d-deea-43eb-acb9-758e27e14445" />
 
 ## What's inside
 
